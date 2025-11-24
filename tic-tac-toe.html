@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tic Tac Toe Game</title>
+<style>
+    body{
+        text-align:center;
+        background:#dfeefd;
+        font-family:Arial;
+    }
+
+    h2{ color:#002b5b; }
+
+    .board{
+        display:grid;
+        grid-template-columns:repeat(3,100px);
+        gap:6px;
+        justify-content:center;
+        margin-top:30px;
+    }
+
+    .cell{
+        width:100px;
+        height:100px;
+        background:white;
+        border:2px solid #002b5b;
+        font-size:50px;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        cursor:pointer;
+        font-weight:bold;
+    }
+
+    button{
+        margin-top:25px;
+        padding:10px 25px;
+        font-size:18px;
+        background:#002b5b;
+        color:white;
+        border:none;
+        cursor:pointer;
+        border-radius:5px;
+    }
+</style>
+</head>
+
+<body>
+<h2>Tic Tac Toe Game Using JavaScript</h2>
+<p id="status">Player X Turn</p>
+
+<div class="board">
+    <div class="cell" onclick="play(this,0)"></div>
+    <div class="cell" onclick="play(this,1)"></div>
+    <div class="cell" onclick="play(this,2)"></div>
+    <div class="cell" onclick="play(this,3)"></div>
+    <div class="cell" onclick="play(this,4)"></div>
+    <div class="cell" onclick="play(this,5)"></div>
+    <div class="cell" onclick="play(this,6)"></div>
+    <div class="cell" onclick="play(this,7)"></div>
+    <div class="cell" onclick="play(this,8)"></div>
+</div>
+
+<button onclick="resetGame()">Reset Game</button>
+
+<script>
+let currentPlayer = "X";
+let board = ["","","","","","","","",""];
+let active = true;
+
+function play(cell, index){
+    if(board[index] !== "" || !active) return;
+
+    board[index] = currentPlayer;
+    cell.innerHTML = currentPlayer;
+
+    if(checkWinner()){
+        document.getElementById("status").innerHTML = currentPlayer + " Wins!";
+        active = false;
+        return;
+    }
+
+    if(!board.includes("")){
+        document.getElementById("status").innerHTML = "Draw!";
+        active = false;
+        return;
+    }
+
+    currentPlayer = (currentPlayer === "X") ? "O" : "X";
+    document.getElementById("status").innerHTML = "Player " + currentPlayer + " Turn";
+}
+
+function checkWinner(){
+    const patterns = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+    ];
+
+    return patterns.some(pattern => {
+        return board[pattern[0]] &&
+               board[pattern[0]] === board[pattern[1]] &&
+               board[pattern[1]] === board[pattern[2]];
+    });
+}
+
+function resetGame(){
+    board = ["","","","","","","","",""];
+    active = true;
+    currentPlayer = "X";
+    document.getElementById("status").innerHTML = "Player X Turn";
+    document.querySelectorAll(".cell").forEach(cell => cell.innerHTML = "");
+}
+</script>
+
+</body>
+</html>
